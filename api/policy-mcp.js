@@ -9,7 +9,7 @@ export default createMcpHandler({
   tools: [refundTool, cancelTool, returnTool, trialTool],
   documentationUrl: "https://policy.decide.fyi",
   serverInfo: POLICY_MCP_SERVER_INFO,
-  instructions: "Call tools/list, then tools/call with the policy tool that matches the support question.",
+  instructions: "Check current vendor and policy scope at https://policy.decide.fyi/api/policy-support. Call tools/list, then tools/call. Inspect the verdict. UNKNOWN is a completed decision requiring review. No result authorizes external execution.",
   logPrefix: "Policy MCP Request",
   logEventName: "policy_mcp_request",
 });

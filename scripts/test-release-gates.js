@@ -15,8 +15,14 @@ const workflow = read(runtimeSmokeWorkflowPath);
 assert.match(workflow, /workflow_dispatch:/, "runtime smoke workflow must be manually runnable");
 assert.match(workflow, /schedule:/, "runtime smoke workflow must run on a schedule");
 assert.match(workflow, /npm run smoke:rulebook-runtime/, "runtime smoke workflow must run the production smoke command");
-assert.match(workflow, /uses:\s*actions\/checkout@v6/, "runtime smoke workflow should use checkout v6");
-assert.match(workflow, /uses:\s*actions\/setup-node@v6/, "runtime smoke workflow should use setup-node v6");
+const actionRefs = Array.from(
+  workflow.matchAll(/^[ \t]*(?:-[ \t]+)?uses:[ \t]*["']?(actions\/(?:checkout|setup-node)@[^\s"'#]+)/gm),
+  match => match[1]
+);
+assert.deepEqual(actionRefs, [
+  "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+  "actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+], "runtime smoke must use the reviewed checkout and setup-node v6 commits");
 assert.match(workflow, /contents:\s*read/, "runtime smoke workflow should use read-only repository permissions");
 assert.match(
   workflow,

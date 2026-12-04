@@ -1,8 +1,8 @@
 # Outbound URL Parse Issues
 
-Generated: 2026-11-01T15:15:55.799Z
+Generated: 2026-12-04T18:19:08.585Z
 
-- Raw URL-matched lines scanned: **3190**
+- Raw URL-matched lines scanned: **3193**
 - Parse/normalization issues: **16**
 
 ## Reason Summary
