@@ -221,6 +221,9 @@ async function main() {
       expect(json.policy?.verdict === "UNKNOWN", "expected policy UNKNOWN");
       expect(json.policy?.code === "MISSING_REQUIRED_CONTEXT", "expected fail-closed policy code");
       expect(json.policy?.required_context?.includes("manual_policy_review"), "expected manual review context");
+      expect(json.policy?.automation_safe === false, "an unknown policy must hold execution");
+      expect(json.action?.execution_allowed === false && json.workflow_contract?.execution_allowed === false,
+        "neither the returned action nor the workflow grants execution on review");
       expect(json.action?.type === "escalate_policy_owner", "expected policy owner escalation");
       expect(json.action.zendesk_tags.includes("refund_unknown"), "expected refund_unknown tag");
     }
@@ -252,6 +255,9 @@ async function main() {
       expect(json.decision?.c === "yes", "expected decision yes");
       expect(json.policy?.verdict === "UNKNOWN", "expected incomplete contract review");
       expect(json.policy?.automation_safe === false, "review-only must not authorize automation");
+      expect(json.policy?.automation_safe === false, "an unknown policy must hold execution");
+      expect(json.action?.execution_allowed === false && json.workflow_contract?.execution_allowed === false,
+        "neither the returned action nor the workflow grants execution on review");
       expect(json.action?.type === "escalate_policy_owner", "expected policy owner escalation");
       expect(json.action.zendesk_tags.includes("cancel_unknown"), "expected cancel_unknown tag");
     }

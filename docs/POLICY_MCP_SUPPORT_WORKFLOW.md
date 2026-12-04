@@ -22,6 +22,28 @@ It exposes four read-only deterministic tools:
 Each tool returns a versioned policy result. It does not write to Zendesk,
 issue a refund, change an entitlement, or authorize any downstream action.
 
+A completed MCP call returns `isError: false` for positive, negative and
+inconclusive decisions. Inspect `structuredContent.verdict` and the matching
+Rulebook result. `UNKNOWN` carries a reason, `automation_safe: false` and a
+review disposition. Hold the action. A missing required argument or invalid
+input shape is a JSON-RPC invalid-params error. A failed tool evaluation returns
+`isError: true` without a decision. A required signature or unavailable service
+returns a JSON-RPC internal error with a diagnostic code. Transport, origin, access
+and rate-limit failures are separate. A successful call never grants permission
+to perform an external action.
+
+The REST endpoints return HTTP 200 for a completed policy determination, including
+a review. Invalid input returns HTTP 400 without an evaluated Rulebook result.
+Existing integrations must branch on the policy and Rulebook dispositions,
+evidence and separate action authorization before taking any action. Older
+specialist MCP endpoints follow the same result contract as the canonical server.
+
+The [current support catalogue](https://policy.decide.fyi/api/policy-support)
+lists configured vendor/policy scopes and their present support status.
+Recognized vendor IDs can have no automated determination. Read the applicable
+scope and required facts, then check the source, substantive verification time,
+automated check and evidence expiry in the returned decision.
+
 ## Production flow
 
 ```text

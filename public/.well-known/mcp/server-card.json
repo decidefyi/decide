@@ -135,8 +135,8 @@
             "description": "Vendor identifier (lowercase, underscore-separated)."
           },
           "days_since_purchase": {
-            "type": "number",
-            "description": "Number of days since the subscription was purchased.",
+            "type": "integer",
+            "description": "Whole days since the subscription was purchased.",
             "minimum": 0
           },
           "region": {
@@ -220,7 +220,8 @@
             }
           },
           "automation_safe": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the determination is usable for the stated scope and supplied facts. UNKNOWN requires review. This flag grants no authority to execute an action."
           },
           "policy_evidence": {
             "type": "object",
@@ -560,7 +561,8 @@
             }
           },
           "automation_safe": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the determination is usable for the stated scope and supplied facts. UNKNOWN requires review. This flag grants no authority to execute an action."
           },
           "policy_evidence": {
             "type": "object",
@@ -808,8 +810,8 @@
             "description": "Vendor identifier (lowercase, underscore-separated)."
           },
           "days_since_purchase": {
-            "type": "number",
-            "description": "Number of days since the subscription was purchased.",
+            "type": "integer",
+            "description": "Whole days since the subscription was purchased.",
             "minimum": 0
           },
           "region": {
@@ -894,7 +896,8 @@
             }
           },
           "automation_safe": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the determination is usable for the stated scope and supplied facts. UNKNOWN requires review. This flag grants no authority to execute an action."
           },
           "policy_evidence": {
             "type": "object",
@@ -1218,7 +1221,8 @@
             }
           },
           "automation_safe": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the determination is usable for the stated scope and supplied facts. UNKNOWN requires review. This flag grants no authority to execute an action."
           },
           "policy_evidence": {
             "type": "object",

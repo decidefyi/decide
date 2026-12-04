@@ -163,7 +163,10 @@ async function testPersistsCompletedEvaluationBeforeEndingResponse() {
     };
 
     const handler = createMcpHandler({
-      compute: () => ({ verdict: "ALLOWED", code: "WITHIN_WINDOW" }),
+      compute: () => ({
+        verdict: "ALLOWED", code: "WITHIN_WINDOW", automation_safe: true,
+        rulebook_result: { status: "ok", verdict: "yes", application_verdict: "ALLOWED" },
+      }),
       tool: {
         name: "refund_eligibility",
         description: "Test tool",

@@ -1,6 +1,6 @@
 # Outbound Domain Inventory (Exhaustive)
 
-Generated: 2026-11-01T15:15:55.799Z
+Generated: 2026-12-04T18:19:08.585Z
 
 Repository: `decide`
 
@@ -10,13 +10,13 @@ Lockfiles and binary image assets are excluded to reduce noise.
 
 ## 1) Snapshot
 
-- Total URL occurrences scanned: **3190**
-- Valid URL occurrences parsed: **3174**
+- Total URL occurrences scanned: **3193**
+- Valid URL occurrences parsed: **3177**
 - Invalid/truncated URL occurrences: **16**
-- Unique hosts: **250**
+- Unique hosts: **251**
 - Critical integration hosts: **16**
 - First-party hosts: **10**
-- Third-party hosts: **240**
+- Third-party hosts: **241**
 
 ### Risk-tier distribution
 
@@ -25,7 +25,7 @@ Lockfiles and binary image assets are excluded to reduce noise.
 - T1-observability: 1
 - T1-platform-control: 6
 - T2-first-party-surface: 8
-- T3-content-static: 226
+- T3-content-static: 227
 
 ### Top hosts by URL occurrences
 
@@ -37,8 +37,8 @@ Lockfiles and binary image assets are excluded to reduce noise.
 | support.apple.com | 68 | 16 | T3-content-static | third_party |
 | support.google.com | 53 | 18 | T3-content-static | third_party |
 | www.decide.fyi | 49 | 23 | T2-first-party-surface | first_party |
+| policy.decide.fyi | 40 | 21 | T2-first-party-surface | first_party |
 | help.crunchyroll.com | 38 | 16 | T3-content-static | third_party |
-| policy.decide.fyi | 38 | 21 | T2-first-party-surface | first_party |
 | www.canva.com | 38 | 18 | T3-content-static | third_party |
 | www.masterclass.com | 38 | 20 | T3-content-static | third_party |
 | proton.me | 36 | 20 | T3-content-static | third_party |
@@ -89,7 +89,7 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | api.axiom.co | 3 | 2 | other | T1-observability | axiom, third_party | lib/log.js:9, lib/metrics-axiom.js:65, lib/metrics-axiom.js:70 |
 | api.cloudflare.com | 1 | 1 | other | T1-platform-control | cloudflare, third_party | api/policy-fetch-hook.js:201 |
 | api.decide.fyi | 104 | 31 | config_or_data, docs_content, other | T2-first-party-surface | first_party | README.md:29, README.md:29, README.md:30 |
-| attacker.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-policy-mcp.js:652 |
+| attacker.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-policy-mcp.js:659 |
 | beta.example | 2 | 1 | other | T3-content-static | third_party | scripts/test-policy-coverage-scorecard.js:44, scripts/test-policy-coverage-scorecard.js:50 |
 | bitwarden.com | 20 | 20 | config_or_data, data_source | T3-content-static | third_party | public/rules/cancel-policy-sources.json:71, public/rules/policy-sources.json:65, public/rules/return-policy-sources.json:63 |
 | budget.example.test | 3 | 2 | other | T3-content-static | third_party | scripts/test-decision-contract.js:3255, scripts/test-decision-contract.js:3259, scripts/test-gemini-usage-budget.js:16 |
@@ -97,8 +97,8 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | cancel.decide.fyi | 10 | 5 | config_or_data, docs_content, frontend, other | T2-first-party-surface | first_party | README.md:212, README.md:239, README.md:255 |
 | cdn.jsdelivr.net | 1 | 1 | config_or_data | T3-content-static | third_party | vercel.json:37 |
 | challenges.cloudflare.com | 2 | 1 | config_or_data | T1-platform-control | cloudflare, third_party | vercel.json:37, vercel.json:37 |
-| chatgpt.com | 1 | 1 | other | T3-content-static | third_party | lib/mcp-handler.js:13 |
-| claude.ai | 7 | 7 | config_or_data, data_source, other | T3-content-static | third_party | distribution/mcp-directories.json:195, lib/mcp-handler.js:14, public/rules/trial-policy-sources.json:95 |
+| chatgpt.com | 1 | 1 | other | T3-content-static | third_party | lib/mcp-handler.js:14 |
+| claude.ai | 7 | 7 | config_or_data, data_source, other | T3-content-static | third_party | distribution/mcp-directories.json:195, lib/mcp-handler.js:15, public/rules/trial-policy-sources.json:95 |
 | clerk.decide.fyi | 1 | 1 | config_or_data | T1-auth-billing | clerk, first_party | vercel.json:37 |
 | coverage.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-check-policies.js:335 |
 | cursor.com | 2 | 2 | config_or_data, docs_content | T3-content-static | third_party | README.md:202, distribution/mcp-directories.json:207 |
@@ -175,7 +175,7 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | platform.openai.com | 1 | 1 | config_or_data | T3-content-static | third_party | distribution/mcp-directories.json:183 |
 | play.google.com | 2 | 2 | config_or_data, data_source | T3-content-static | third_party | public/rules/trial-policy-sources.json:210, rules/trial-policy-sources.json:210 |
 | policy-evidence-fixture.invalid | 1 | 1 | other | T3-content-static | third_party | scripts/test-helpers/install-policy-evidence-fixture.js:47 |
-| policy.decide.fyi | 38 | 21 | config_or_data, docs_content, frontend, other | T2-first-party-surface | first_party | DISTRIBUTION.md:10, DISTRIBUTION.md:47, DISTRIBUTION.md:132 |
+| policy.decide.fyi | 40 | 21 | config_or_data, docs_content, frontend, other | T2-first-party-surface | first_party | DISTRIBUTION.md:10, DISTRIBUTION.md:47, DISTRIBUTION.md:132 |
 | premium.linkedin.com | 5 | 5 | config_or_data, data_source | T3-content-static | third_party | public/rules/trial-policy-sources.json:270, rules/trial-policy-confirmed-baseline.json:339, rules/trial-policy-coverage-state.json:881 |
 | preview.example.com | 1 | 1 | docs_content | T3-content-static | third_party | docs/FIRST_CUSTOMER_RUNBOOK.md:42 |
 | production-sfo.browserless.io | 3 | 3 | docs_content, other | T0-critical-runtime | browserless, third_party | README.md:626, api/policy-fetch-hook.js:276, scripts/test-policy-fetch-hook.js:116 |
@@ -196,7 +196,7 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | slack.com | 17 | 17 | config_or_data, data_source, other | T3-content-static | third_party | public/rules/cancel-policy-sources.json:413, public/rules/policy-sources.json:379, public/rules/return-policy-sources.json:377 |
 | smithery.ai | 4 | 3 | config_or_data, docs_content, other | T3-content-static | third_party | DISTRIBUTION.md:46, distribution/mcp-directories.json:111, distribution/mcp-directories.json:123 |
 | soundcloud.com | 6 | 6 | config_or_data, data_source | T3-content-static | third_party | public/rules/policy-sources.json:599, public/rules/return-policy-sources.json:597, public/rules/trial-policy-sources.json:575 |
-| static.modelcontextprotocol.io | 2 | 2 | config_or_data, other | T3-content-static | third_party | lib/policy-mcp-metadata.js:70, server.json:2 |
+| static.modelcontextprotocol.io | 2 | 2 | config_or_data, other | T3-content-static | third_party | lib/policy-mcp-metadata.js:80, server.json:2 |
 | store.playstation.com | 3 | 3 | config_or_data | T3-content-static | third_party | rules/trial-policy-confirmed-baseline.json:465, rules/trial-policy-coverage-state.json:1206, rules/trial-policy-semantic-state.json:844 |
 | store.ubisoft.com | 5 | 5 | config_or_data, data_source | T3-content-static | third_party | public/rules/trial-policy-sources.json:499, rules/trial-policy-confirmed-baseline.json:633, rules/trial-policy-coverage-state.json:1850 |
 | streak.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-check-policies.js:336 |
@@ -240,6 +240,7 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | todoist.com | 5 | 5 | config_or_data, data_source | T3-content-static | third_party | public/rules/trial-policy-sources.json:419, rules/trial-policy-confirmed-baseline.json:612, rules/trial-policy-coverage-state.json:1440 |
 | trial.decide.fyi | 10 | 5 | config_or_data, docs_content, frontend, other | T2-first-party-surface | first_party | README.md:214, README.md:241, README.md:265 |
 | tv.youtube.com | 22 | 20 | config_or_data, data_source, other | T3-content-static | third_party | public/rules/cancel-policy-sources.json:495, public/rules/policy-sources.json:452, public/rules/return-policy-sources.json:450 |
+| unapproved.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-policy-result-semantics.js:69 |
 | vendor.example | 1 | 1 | other | T3-content-static | third_party | scripts/test-policy-vendor-lifecycle.js:94 |
 | vercel.com | 2 | 1 | docs_content | T3-content-static | third_party | docs/CLOUDFLARE_ORIGIN_GUARD.md:142, docs/CLOUDFLARE_ORIGIN_GUARD.md:143 |
 | wrong.example | 2 | 2 | other | T3-content-static | third_party | scripts/test-policy-evidence-snapshot.js:50, scripts/test-typeform-cancellation-integration.js:44 |
@@ -308,7 +309,7 @@ These are domains tagged as runtime/ops critical (`vercel`, `github`, `stripe`, 
 | www.shutterstock.com | 34 | 18 | config_or_data, data_source | T3-content-static | third_party | public/rules/cancel-policy-sources.json:405, public/rules/cancel-policy-sources.json:408, public/rules/cancel-policy-sources.json:409 |
 | www.siriusxm.com | 31 | 19 | config_or_data, data_source | T3-content-static | third_party | public/rules/cancel-policy-sources.json:557, public/rules/cancel-policy-sources.json:560, public/rules/cancel-policy-sources.json:561 |
 | www.sling.com | 18 | 16 | config_or_data, data_source | T3-content-static | third_party | public/rules/cancel-policy-sources.json:417, public/rules/policy-sources.json:383, public/rules/return-policy-sources.json:381 |
-| www.smithery.ai | 1 | 1 | other | T3-content-static | third_party | lib/mcp-handler.js:16 |
+| www.smithery.ai | 1 | 1 | other | T3-content-static | third_party | lib/mcp-handler.js:17 |
 | www.snap.com | 8 | 8 | config_or_data, data_source | T3-content-static | third_party | public/rules/policy-sources.json:567, public/rules/return-policy-sources.json:565, rules/policy-confirmed-baseline.json:528 |
 | www.snapchat.com | 4 | 4 | config_or_data, data_source | T3-content-static | third_party | public/rules/trial-policy-sources.json:532, rules/trial-policy-confirmed-baseline.json:535, rules/trial-policy-semantic-state.json:1498 |
 | www.spotify.com | 13 | 13 | config_or_data, data_source | T3-content-static | third_party | public/rules/policy-sources.json:388, public/rules/return-policy-sources.json:386, public/rules/trial-policy-sources.json:387 |

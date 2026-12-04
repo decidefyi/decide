@@ -1,6 +1,6 @@
 # Function Inventory + Interconnection Map
 
-Generated: 2026-11-01 16:15:55 CET
+Generated: 2026-12-04 19:19:07 CET
 
 ## Scope
 
@@ -20,8 +20,8 @@ Companion artifacts:
 ### Function declarations
 
 ```text
-api/cancel-mcp.js:61:function formatTextMessage(payload) {
-api/cancel-mcp.js:71:export default createMcpHandler({
+api/cancel-mcp.js:62:function formatTextMessage(payload) {
+api/cancel-mcp.js:72:export default createMcpHandler({
 api/compliance-export.js:18:export default async function complianceExportHandler(req, res) {
 api/compliance-export.js:3:function sendJson(res, statusCode, payload) {
 api/compliance-export.js:9:function readFormat(req) {
@@ -65,8 +65,8 @@ api/decide.js:97:function extractJson(text = "") {
 api/health.js:12:function inferServiceFromHost(host) {
 api/health.js:3:function normalizeHost(req) {
 api/health.js:51:export default function handler(req, res) {
-api/mcp.js:56:function formatTextMessage(payload) {
-api/mcp.js:66:export default createMcpHandler({
+api/mcp.js:57:function formatTextMessage(payload) {
+api/mcp.js:67:export default createMcpHandler({
 api/metrics.js:21:export function resetMcpAdoptionCacheForTests() {
 api/metrics.js:25:function send(res, status, payload) {
 api/metrics.js:31:export default async function handler(req, res) {
@@ -128,8 +128,8 @@ api/policy-fetch-hook.js:97:function isHostAllowed(hostname, allowlist) {
 api/policy-mcp.js:8:export default createMcpHandler({
 api/policy-support.js:11:  const send = (status, body) => { res.statusCode = status; res.end(JSON.stringify(body)); };
 api/policy-support.js:5:export default async function policySupport(req, res) {
-api/return-mcp.js:58:function formatTextMessage(payload) {
-api/return-mcp.js:68:export default createMcpHandler({
+api/return-mcp.js:59:function formatTextMessage(payload) {
+api/return-mcp.js:69:export default createMcpHandler({
 api/rulebook-attestation-keys.js:13:export default async function handler(req, res) {
 api/rulebook-attestation-keys.js:6:function sendJson(res, statusCode, payload) {
 api/track.js:118:export default async function handler(req, res) {
@@ -140,8 +140,8 @@ api/track.js:66:function parseOrigin(rawOrigin) {
 api/track.js:75:function isAllowedOrigin(rawOrigin) {
 api/track.js:88:function isAllowedEvent(event) {
 api/track.js:94:function sanitizeProps(rawProps) {
-api/trial-mcp.js:66:function formatTextMessage(payload) {
-api/trial-mcp.js:76:export default createMcpHandler({
+api/trial-mcp.js:67:function formatTextMessage(payload) {
+api/trial-mcp.js:77:export default createMcpHandler({
 api/v1/[policy]/[action].js:14:function first(value) {
 api/v1/[policy]/[action].js:18:function normalize(value) {
 api/v1/[policy]/[action].js:22:function readPathParam(req, query, key, pathIndex) {
@@ -240,16 +240,15 @@ lib/mcp-distribution-health.js:21:function registryServers(payload = {}) {
 lib/mcp-distribution-health.js:27:export function buildMcpDistributionHealthReport({
 lib/mcp-distribution-health.js:8:function sameStringSet(left = [], right = []) {
 lib/mcp-distribution-health.js:9:  const normalize = (values) => [...new Set(values.map((value) => String(value || "").trim()).filter(Boolean))].sort();
-lib/mcp-handler.js:101:  return async function mcpHandler(req, res) {
-lib/mcp-handler.js:144:    const recordTelemetry = (method, details = {}) => {
-lib/mcp-handler.js:19:function send(res, status, payload) {
-lib/mcp-handler.js:25:async function readJson(req) {
-lib/mcp-handler.js:36:function ok(id, result) {
-lib/mcp-handler.js:40:function err(id, code, message, data) {
-lib/mcp-handler.js:44:function defaultIsError(payload) {
-lib/mcp-handler.js:48:function getAllowedBrowserOrigins() {
-lib/mcp-handler.js:57:function isAllowedBrowserOrigin(rawOrigin) {
-lib/mcp-handler.js:76:export function createMcpHandler(config) {
+lib/mcp-handler.js:141:    const recordTelemetry = (method, details = {}) => {
+lib/mcp-handler.js:20:function send(res, status, payload) {
+lib/mcp-handler.js:26:async function readJson(req) {
+lib/mcp-handler.js:37:function ok(id, result) {
+lib/mcp-handler.js:41:function err(id, code, message, data) {
+lib/mcp-handler.js:45:function getAllowedBrowserOrigins() {
+lib/mcp-handler.js:54:function isAllowedBrowserOrigin(rawOrigin) {
+lib/mcp-handler.js:73:export function createMcpHandler(config) {
+lib/mcp-handler.js:98:  return async function mcpHandler(req, res) {
 lib/mcp-telemetry.js:22:function classifyClient(userAgent = "", clientName = "") {
 lib/mcp-telemetry.js:27:function enabled(value = "") {
 lib/mcp-telemetry.js:31:function trafficClass(headers = {}, internalProbeToken = "") {
@@ -279,9 +278,10 @@ lib/policy-coverage-scorecard.js:37:function productionVendorIds(rulebooks = {})
 lib/policy-coverage-scorecard.js:45:function decisionModeFor(policy, config = {}) {
 lib/policy-coverage-scorecard.js:52:function buildPolicyDepth(rulebooks = {}) {
 lib/policy-coverage-scorecard.js:81:function buildRuntimeReadiness({ rulebooks, sourceMaps, evidenceSnapshot, now }) {
-lib/policy-decision-material.js:12:export function attachPolicyDecisionMaterial(result, { rulebook, inputs } = {}) {
-lib/policy-decision-material.js:36:export function exposePolicyDecisionMaterial(req, payload) {
-lib/policy-decision-material.js:3:function readHeader(req, name) {
+lib/policy-decision-material.js:10:function readHeader(req, name) {
+lib/policy-decision-material.js:19:export function attachPolicyDecisionMaterial(result, { rulebook, inputs } = {}) {
+lib/policy-decision-material.js:43:export function exposePolicyDecisionMaterial(req, payload) {
+lib/policy-decision-material.js:5:export function isPolicyInputError(payload) {
 lib/policy-evidence-snapshot.js:101:export async function loadPolicyEvidenceSnapshot(options = {}) {
 lib/policy-evidence-snapshot.js:111:  const promise = (async () => {
 lib/policy-evidence-snapshot.js:120:      const operation = (async () => {
@@ -317,9 +317,10 @@ lib/policy-funnel-telemetry.js:80:export function buildPolicyFunnelEvent({
 lib/policy-growth-store.js:16:function positiveInteger(value, fallback) {
 lib/policy-growth-store.js:21:export async function fetchPolicyFunnelEvents(config, { since, maxRows = 10000 } = {}) {
 lib/policy-growth-store.js:53:export async function getPolicyGrowthReports({
-lib/policy-mcp-metadata.js:11:export function buildPolicyMcpOutputSchema(verdicts, properties = {}) {
-lib/policy-mcp-metadata.js:68:export function buildPolicyRegistryServer() {
-lib/policy-mcp-metadata.js:83:export function buildPolicyMcpServerCard(tools) {
+lib/policy-mcp-metadata.js:21:export function buildPolicyMcpOutputSchema(verdicts, properties = {}) {
+lib/policy-mcp-metadata.js:4:export function formatPolicyEvidence(payload) {
+lib/policy-mcp-metadata.js:78:export function buildPolicyRegistryServer() {
+lib/policy-mcp-metadata.js:93:export function buildPolicyMcpServerCard(tools) {
 lib/policy-request-binding.cjs:13:function bindPolicyRequest(policy, input = {}) {
 lib/policy-request-binding.cjs:23:function policyRequestMatchesInputs(policy, request, inputs) {
 lib/policy-request-binding.cjs:8:function canonicalJson(value) {
@@ -1021,29 +1022,30 @@ scripts/test-policy-funnel.js:29:function buildsMinimalAllowlistedEvent() {
 scripts/test-policy-funnel.js:61:async function persistsOnlyMinimalFields() {
 scripts/test-policy-mcp.js:108:async function testCallsCancellationTool() {
 scripts/test-policy-mcp.js:132:async function testRoutesAmbiguousCancellationContextToReview() {
-scripts/test-policy-mcp.js:179:async function testRoutesVariableTrialOfferToReview() {
+scripts/test-policy-mcp.js:181:async function testRoutesVariableTrialOfferToReview() {
 scripts/test-policy-mcp.js:21:async function testListsAllPolicyNotaryTools() {
-scripts/test-policy-mcp.js:228:async function testRoutesDynamicTrialsToReview() {
-scripts/test-policy-mcp.js:273:async function testRoutesConditionalRefundToReview() {
-scripts/test-policy-mcp.js:325:async function testKeepsApprovalBasedRefundsInManualReview() {
-scripts/test-policy-mcp.js:369:async function testPublicPolicyRoutesFailClosed() {
-scripts/test-policy-mcp.js:394:function testPolicyAutomationModesAreExplicit() {
-scripts/test-policy-mcp.js:453:function testPolicySourceHashTracksReviewedPolicyNotMonitorTime() {
+scripts/test-policy-mcp.js:230:async function testRoutesDynamicTrialsToReview() {
+scripts/test-policy-mcp.js:275:async function testRoutesConditionalRefundToReview() {
+scripts/test-policy-mcp.js:327:async function testKeepsApprovalBasedRefundsInManualReview() {
+scripts/test-policy-mcp.js:371:async function testPublicPolicyRoutesFailClosed() {
+scripts/test-policy-mcp.js:396:function testPolicyAutomationModesAreExplicit() {
+scripts/test-policy-mcp.js:455:function testPolicySourceHashTracksReviewedPolicyNotMonitorTime() {
 scripts/test-policy-mcp.js:45:async function testSupportsLifecyclePingAndProtocolNegotiation() {
-scripts/test-policy-mcp.js:475:async function testRoutesConditionalReturnToReview() {
-scripts/test-policy-mcp.js:527:async function testCallsEveryPolicyTool() {
-scripts/test-policy-mcp.js:595:async function testLabelsSourceAndRuleFreshnessPrecisely() {
-scripts/test-policy-mcp.js:621:async function testRejectsArgumentsOutsidePublishedSchema() {
-scripts/test-policy-mcp.js:648:async function testRejectsUnexpectedBrowserOrigin() {
-scripts/test-policy-mcp.js:668:async function testAcceptsInitializedNotificationWithoutResponseBody() {
-scripts/test-policy-mcp.js:683:async function testRejectsGetWhenSseIsNotImplemented() {
-scripts/test-policy-mcp.js:696:async function testRejectsNonJsonRpcTwoRequests() {
-scripts/test-policy-mcp.js:713:async function testRejectsUnsupportedProtocolVersionHeader() {
-scripts/test-policy-mcp.js:732:function readJson(relativePath) {
-scripts/test-policy-mcp.js:736:function testPublishesCanonicalDiscoveryMetadata() {
-scripts/test-policy-mcp.js:790:async function testPublishesOnePolicyMcpVersion() {
-scripts/test-policy-mcp.js:820:async function testRoutesCanonicalPolicyHostname() {
+scripts/test-policy-mcp.js:477:async function testRoutesConditionalReturnToReview() {
+scripts/test-policy-mcp.js:529:async function testCallsEveryPolicyTool() {
+scripts/test-policy-mcp.js:597:async function testLabelsSourceAndRuleFreshnessPrecisely() {
+scripts/test-policy-mcp.js:628:async function testRejectsArgumentsOutsidePublishedSchema() {
+scripts/test-policy-mcp.js:655:async function testRejectsUnexpectedBrowserOrigin() {
+scripts/test-policy-mcp.js:675:async function testAcceptsInitializedNotificationWithoutResponseBody() {
+scripts/test-policy-mcp.js:690:async function testRejectsGetWhenSseIsNotImplemented() {
+scripts/test-policy-mcp.js:703:async function testRejectsNonJsonRpcTwoRequests() {
+scripts/test-policy-mcp.js:720:async function testRejectsUnsupportedProtocolVersionHeader() {
+scripts/test-policy-mcp.js:739:function readJson(relativePath) {
+scripts/test-policy-mcp.js:743:function testPublishesCanonicalDiscoveryMetadata() {
+scripts/test-policy-mcp.js:797:async function testPublishesOnePolicyMcpVersion() {
+scripts/test-policy-mcp.js:827:async function testRoutesCanonicalPolicyHostname() {
 scripts/test-policy-mcp.js:92:function testPublishesReadOnlyToolContracts() {
+scripts/test-policy-result-semantics.js:17:function call(handler, args, headers = {}, name = "refund_eligibility") {
 scripts/test-policy-review.js:22:function testRulebookUpdateRequiresVersion() {
 scripts/test-policy-review.js:7:function testBuildsAuditableNoRuleChangeReview() {
 scripts/test-policy-vendor-candidates.js:137:async function testChallengeDocumentCannotCountAsEvidence() {
@@ -1172,7 +1174,8 @@ lib/mcp-adoption-store.js:7:import { getPolicySupabaseConfig, supabaseRestReques
 lib/mcp-handler.js:1:import { createRateLimiter, getClientIp, addRateLimitHeaders } from "./rate-limit.js";
 lib/mcp-handler.js:2:import { persistLog } from "./log.js";
 lib/mcp-handler.js:3:import { validateJsonSchema } from "./json-schema-lite.js";
-lib/mcp-handler.js:4:import { buildMcpTelemetryEvent, persistMcpTelemetryEvent } from "./mcp-telemetry.js";
+lib/mcp-handler.js:4:import { isPolicyInputError } from "./policy-decision-material.js";
+lib/mcp-handler.js:5:import { buildMcpTelemetryEvent, persistMcpTelemetryEvent } from "./mcp-telemetry.js";
 lib/mcp-telemetry.js:1:import { timingSafeEqual } from "node:crypto";
 lib/mcp-telemetry.js:3:import { buildPseudonymousCallerId } from "./privacy-identifiers.js";
 lib/policy-coverage-scorecard.js:1:import { buildPolicySourceHash } from "./lineage.js";
@@ -1221,22 +1224,22 @@ lib/return-rulebook.js:6:import { attachPolicyDecisionMaterial } from "./policy-
 lib/routes/v1/policies/cancel-penalty.js:1:import { compute, getRulesVersion } from "../../../cancel-compute.js";
 lib/routes/v1/policies/cancel-penalty.js:2:import { createRateLimiter, getClientIp, sendRateLimitError, addRateLimitHeaders } from "../../../rate-limit.js";
 lib/routes/v1/policies/cancel-penalty.js:3:import { persistLog } from "../../../log.js";
-lib/routes/v1/policies/cancel-penalty.js:4:import { exposePolicyDecisionMaterial } from "../../../policy-decision-material.js";
+lib/routes/v1/policies/cancel-penalty.js:4:import { exposePolicyDecisionMaterial, isPolicyInputError } from "../../../policy-decision-material.js";
 lib/routes/v1/policies/cancel-penalty.js:5:import { loadPolicyEvidenceSnapshot } from "../../../policy-evidence-snapshot.js";
 lib/routes/v1/policies/refund-eligibility.js:1:import { compute, getRulesVersion } from "../../../refund-compute.js";
 lib/routes/v1/policies/refund-eligibility.js:2:import { createRateLimiter, getClientIp, sendRateLimitError, addRateLimitHeaders } from "../../../rate-limit.js";
 lib/routes/v1/policies/refund-eligibility.js:3:import { persistLog } from "../../../log.js";
-lib/routes/v1/policies/refund-eligibility.js:4:import { exposePolicyDecisionMaterial } from "../../../policy-decision-material.js";
+lib/routes/v1/policies/refund-eligibility.js:4:import { exposePolicyDecisionMaterial, isPolicyInputError } from "../../../policy-decision-material.js";
 lib/routes/v1/policies/refund-eligibility.js:5:import { loadPolicyEvidenceSnapshot } from "../../../policy-evidence-snapshot.js";
 lib/routes/v1/policies/return-eligibility.js:1:import { compute, getRulesVersion } from "../../../return-compute.js";
 lib/routes/v1/policies/return-eligibility.js:2:import { createRateLimiter, getClientIp, sendRateLimitError, addRateLimitHeaders } from "../../../rate-limit.js";
 lib/routes/v1/policies/return-eligibility.js:3:import { persistLog } from "../../../log.js";
-lib/routes/v1/policies/return-eligibility.js:4:import { exposePolicyDecisionMaterial } from "../../../policy-decision-material.js";
+lib/routes/v1/policies/return-eligibility.js:4:import { exposePolicyDecisionMaterial, isPolicyInputError } from "../../../policy-decision-material.js";
 lib/routes/v1/policies/return-eligibility.js:5:import { loadPolicyEvidenceSnapshot } from "../../../policy-evidence-snapshot.js";
 lib/routes/v1/policies/trial-terms.js:1:import { compute, getRulesVersion } from "../../../trial-compute.js";
 lib/routes/v1/policies/trial-terms.js:2:import { createRateLimiter, getClientIp, sendRateLimitError, addRateLimitHeaders } from "../../../rate-limit.js";
 lib/routes/v1/policies/trial-terms.js:3:import { persistLog } from "../../../log.js";
-lib/routes/v1/policies/trial-terms.js:4:import { exposePolicyDecisionMaterial } from "../../../policy-decision-material.js";
+lib/routes/v1/policies/trial-terms.js:4:import { exposePolicyDecisionMaterial, isPolicyInputError } from "../../../policy-decision-material.js";
 lib/routes/v1/policies/trial-terms.js:5:import { loadPolicyEvidenceSnapshot } from "../../../policy-evidence-snapshot.js";
 lib/routes/v1/workflows/zendesk/cancel.js:1:import cancelPenaltyHandler from "../../policies/cancel-penalty.js";
 lib/routes/v1/workflows/zendesk/cancel.js:2:import { createZendeskWorkflowHandler } from "./workflow-common.js";
@@ -1510,6 +1513,16 @@ scripts/test-policy-readiness.js:1:import { testPolicyEvidenceSnapshot } from '.
 scripts/test-policy-readiness.js:2:import assert from 'node:assert/strict';
 scripts/test-policy-readiness.js:3:import { readFileSync } from 'node:fs';
 scripts/test-policy-readiness.js:4:import { buildPolicyCoverageScorecard } from '../lib/policy-coverage-scorecard.js';
+scripts/test-policy-result-semantics.js:10:import { invokeJson } from "./test-helpers/http-harness.js";
+scripts/test-policy-result-semantics.js:1:import "./test-helpers/install-policy-evidence-fixture.js";
+scripts/test-policy-result-semantics.js:2:import assert from "node:assert/strict";
+scripts/test-policy-result-semantics.js:3:import { createHash, generateKeyPairSync, verify } from "node:crypto";
+scripts/test-policy-result-semantics.js:4:import notaries from "../api/policy-mcp.js";
+scripts/test-policy-result-semantics.js:5:import refundMcp, { MCP_TOOL_CONFIG } from "../api/mcp.js";
+scripts/test-policy-result-semantics.js:6:import refundRest from "../lib/routes/v1/policies/refund-eligibility.js";
+scripts/test-policy-result-semantics.js:7:import { canonicalRulebookAttestationJson } from "../lib/rulebook-attestation.js";
+scripts/test-policy-result-semantics.js:8:import { evaluateRulebookV1 } from "../lib/rulebook-v1.js";
+scripts/test-policy-result-semantics.js:9:import { createMcpHandler } from "../lib/mcp-handler.js";
 scripts/test-policy-retired-monitor.js:1:import assert from 'node:assert/strict';
 scripts/test-policy-retired-monitor.js:2:import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 scripts/test-policy-retired-monitor.js:3:import { tmpdir } from 'node:os';

@@ -35,6 +35,8 @@ for (const [policy, [route, tool]] of Object.entries(routes)) {
     method: 'tools/call', params: { name: tool, arguments: args } } });
   assert.equal(rpc.json.result.structuredContent.verdict, 'UNKNOWN');
   assert.equal(rpc.json.result.structuredContent.automation_safe, false);
-  assert.equal(rpc.json.result.isError, true);
+  assert.equal(rpc.json.result.isError, false);
+  assert.equal(rpc.json.result.structuredContent.rulebook_result.verdict, 'review');
+  assert.equal(rpc.json.result.structuredContent.policy_evidence.current, false);
 }
 console.log('PASS: all four REST and MCP paths fail closed, and callers cannot inject evidence or a historical evaluation clock');

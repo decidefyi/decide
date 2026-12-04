@@ -121,8 +121,8 @@
           "required": true
         },
         "days_since_purchase": {
-          "type": "number",
-          "description": "Number of days since the subscription was purchased.",
+          "type": "integer",
+          "description": "Whole days since the subscription was purchased.",
           "minimum": 0,
           "required": true
         },
@@ -461,8 +461,8 @@
           "required": true
         },
         "days_since_purchase": {
-          "type": "number",
-          "description": "Number of days since the subscription was purchased.",
+          "type": "integer",
+          "description": "Whole days since the subscription was purchased.",
           "minimum": 0,
           "required": true
         },

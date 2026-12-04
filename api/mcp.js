@@ -3,6 +3,7 @@ import { createMcpHandler } from "../lib/mcp-handler.js";
 import { loadPolicyEvidenceSnapshot } from "../lib/policy-evidence-snapshot.js";
 import {
   buildPolicyMcpOutputSchema,
+  formatPolicyEvidence,
   POLICY_MCP_READ_ONLY_ANNOTATIONS,
   POLICY_MCP_VERSION,
 } from "../lib/policy-mcp-metadata.js";
@@ -24,8 +25,8 @@ export const TOOL = {
         description: "Vendor identifier (lowercase, underscore-separated).",
       },
       days_since_purchase: {
-        type: "number",
-        description: "Number of days since the subscription was purchased.",
+        type: "integer",
+        description: "Whole days since the subscription was purchased.",
         minimum: 0,
       },
       region: {
@@ -54,7 +55,7 @@ export const TOOL = {
 };
 
 function formatTextMessage(payload) {
-  return `Refund Eligibility: ${payload.verdict}\n\nVendor: ${payload.vendor || "N/A"}\nCode: ${payload.code}\n${payload.message || ""}\nSource: ${payload.policy_source_url || "N/A"}\nSource Notes: ${payload.policy_source_notes || "N/A"}\nSource Last Checked: ${payload.policy_last_checked || "N/A"}\nLast Verified (UTC): ${payload.policy_last_verified_utc || "Pending first verification"}`;
+  return `Refund Eligibility: ${payload.verdict}\n\nVendor: ${payload.vendor || "N/A"}\nCode: ${payload.code}\n${payload.message || ""}\nSource: ${payload.policy_source_url || "N/A"}\nSource Notes: ${payload.policy_source_notes || "N/A"}\n${formatPolicyEvidence(payload)}`;
 }
 
 export const MCP_TOOL_CONFIG = {

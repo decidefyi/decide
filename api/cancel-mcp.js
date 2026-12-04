@@ -3,6 +3,7 @@ import { createMcpHandler } from "../lib/mcp-handler.js";
 import { loadPolicyEvidenceSnapshot } from "../lib/policy-evidence-snapshot.js";
 import {
   buildPolicyMcpOutputSchema,
+  formatPolicyEvidence,
   POLICY_MCP_READ_ONLY_ANNOTATIONS,
   POLICY_MCP_VERSION,
 } from "../lib/policy-mcp-metadata.js";
@@ -59,7 +60,7 @@ export const TOOL = {
 };
 
 function formatTextMessage(payload) {
-  return `Cancellation Status: ${payload.verdict}\n\nVendor: ${payload.vendor || "N/A"}\nCode: ${payload.code}\nBilling Cadence: ${payload.billing_cadence || "N/A"}\n${payload.message || ""}\nSource: ${payload.policy_source_url || "N/A"}\nSource Notes: ${payload.policy_source_notes || "N/A"}\nSource Last Checked: ${payload.policy_last_checked || "N/A"}\nLast Verified (UTC): ${payload.policy_last_verified_utc || "Pending first verification"}`;
+  return `Cancellation Status: ${payload.verdict}\n\nVendor: ${payload.vendor || "N/A"}\nCode: ${payload.code}\nBilling Cadence: ${payload.billing_cadence || "N/A"}\n${payload.message || ""}\nSource: ${payload.policy_source_url || "N/A"}\nSource Notes: ${payload.policy_source_notes || "N/A"}\n${formatPolicyEvidence(payload)}`;
 }
 
 export const MCP_TOOL_CONFIG = {

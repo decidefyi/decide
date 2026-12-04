@@ -21,7 +21,7 @@
     "mcp:check": "bash scripts/mcp-check.sh",
     "mcp:check:local": "bash scripts/mcp-check-local.sh",
     "test:origin-guard": "node --test scripts/test-origin-guard.js",
-    "test:policy-mcp": "npm run test:origin-guard && node scripts/test-policy-mcp.js",
+    "test:policy-mcp": "npm run test:origin-guard && node scripts/test-policy-mcp.js && node scripts/test-policy-result-semantics.js",
     "test:policy-mcp-contracts": "node scripts/test-policy-mcp-contracts.js",
     "test:policy-mcp-http": "node scripts/test-policy-mcp-http.js",
     "test:policy-evidence-postgres": "node scripts/test-policy-evidence-postgres.js",

@@ -151,7 +151,9 @@ async function testRoutesAmbiguousCancellationContextToReview() {
     response.json?.result?.structuredContent?.rulebook_result?.matched_rule_id,
     "review_missing_context"
   );
-  assert.equal(response.json?.result?.isError, true);
+  assert.equal(response.json.result.isError, false);
+  assert.equal(response.json.result.structuredContent.automation_safe, false);
+  assert.equal(response.json.result.structuredContent.rulebook_result.verdict, "review");
 
   const monthly = await invokeJson(policyMcp, {
     method: "POST",
@@ -615,6 +617,11 @@ async function testLabelsSourceAndRuleFreshnessPrecisely() {
   const text = response.json?.result?.content?.[0]?.text || "";
   assert.match(text, /Source Last Checked:/);
   assert.match(text, /Last Verified \(UTC\):/);
+  const evidence = response.json.result.structuredContent.policy_evidence;
+  assert.ok(text.includes("Automated Source Last Checked: " + evidence.checked_at));
+  assert.ok(text.includes("Source Last Verified (UTC): " + evidence.verified_at));
+  assert.ok(text.includes("Evidence valid until (UTC): " + evidence.valid_until));
+  assert.match(text, /External execution requires separate authorization/);
   assert.doesNotMatch(text, /Policy Updated:/);
 }
 
