@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-05T06:33:32Z",
+  "current_week": "2026-W49",
+  "weeks": [
+    {
+      "week_key": "2026-W49",
+      "generated_at_utc": "2026-12-05T06:33:32Z",
+      "pending_total": 7,
+      "fetch_blocked_total": 0,
+      "fetch_failed_total": 0,
+      "confirmed_changed_total": 1,
+      "volatile_pending_total": 2,
+      "escalation_candidate_total": 0,
+      "fallback_signal_actionable_total": 0,
+      "pending_by_policy": {
+        "refund": 2,
+        "cancel": 3,
+        "return": 1,
+        "trial": 1
+      },
+      "fetch_blocked_by_policy": {},
+      "confirmed_changed_by_policy": {
+        "refund": 1
+      }
+    }
+  ]
+}
